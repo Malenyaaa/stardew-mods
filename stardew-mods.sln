@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrassKeeper", "GrassKeeper\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenRainToggle", "GreenRainToggle\GreenRainToggle.csproj", "{7488BF13-7BF3-4B62-B1E9-6F52B75343EE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecialOrderGifts", "SpecialOrderGifts\SpecialOrderGifts.csproj", "{BB330960-41EE-4454-BCD9-624BA4C1E567}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -60,5 +62,9 @@ Global
 		{7488BF13-7BF3-4B62-B1E9-6F52B75343EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7488BF13-7BF3-4B62-B1E9-6F52B75343EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7488BF13-7BF3-4B62-B1E9-6F52B75343EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB330960-41EE-4454-BCD9-624BA4C1E567}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB330960-41EE-4454-BCD9-624BA4C1E567}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB330960-41EE-4454-BCD9-624BA4C1E567}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB330960-41EE-4454-BCD9-624BA4C1E567}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

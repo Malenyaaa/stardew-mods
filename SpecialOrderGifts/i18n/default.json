@@ -1,0 +1,14 @@
+{
+  "tooltip.title": "Bonus reward",
+  "reward.crafting-recipe": "{{name}} (crafting recipe)",
+  "reward.cooking-recipe": "{{name}} (cooking recipe)",
+  "reward.item": "{{name}}",
+  "reward.item-stack": "{{name}} ×{{count}}",
+  "reward.one-of": "One of: {{list}}",
+  "state.received": "You already got this.",
+  "state.known-recipe": "You already know this recipe.",
+  "state.known-recipes": "You already know these recipes.",
+  "tooltip.hidden": "This order also gives an item or recipe.",
+  "config.show-what.name": "Show what it is",
+  "config.show-what.tooltip": "An: Beim Darüberfahren steht da, welches Item oder Rezept es gibt. Aus: Da steht nur, dass es etwas gibt – außer du hast es schon."
+}

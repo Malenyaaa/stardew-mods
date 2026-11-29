@@ -12,6 +12,7 @@ Small quality-of-life [SMAPI](https://smapi.io/) mods for Stardew Valley 1.6.
 | [Quiet Town Trees](QuietTownTrees) | Removes the "I shouldn't cut down trees in town" message. Town trees still can't be cut down. |
 | [Grass Keeper](GrassKeeper) | Your scythe leaves the grass under fences, machines and furniture alone. Grass on open ground is cut as usual. |
 | [Green Rain Toggle](GreenRainToggle) | Turns off Green Rain. The day it would have come gets normal rain instead. |
+| [Special Order Gifts](SpecialOrderGifts) | A small gift on the Special Orders board marks orders that reward an item or recipe. Can show what you get, or keep it a surprise. |
 
 ## Planned
 

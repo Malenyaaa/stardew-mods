@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>SpecialOrderGifts</AssemblyName>
+    <RootNamespace>SpecialOrderGifts</RootNamespace>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+{
+  "Name": "Special Order Gifts",
+  "Author": "Malenya",
+  "Version": "1.0.0",
+  "Description": "Shows a small gift on the Special Orders board for orders that reward an item or recipe.",
+  "UniqueID": "Malenya.SpecialOrderGifts",
+  "EntryDll": "SpecialOrderGifts.dll",
+  "MinimumApiVersion": "4.0.0",
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}

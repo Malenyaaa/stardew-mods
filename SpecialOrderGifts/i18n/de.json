@@ -1,0 +1,14 @@
+{
+  "tooltip.title": "Zusätzliche Belohnung",
+  "reward.crafting-recipe": "{{name}} (Bastelrezept)",
+  "reward.cooking-recipe": "{{name}} (Kochrezept)",
+  "reward.item": "{{name}}",
+  "reward.item-stack": "{{name}} ×{{count}}",
+  "reward.one-of": "Eins davon: {{list}}",
+  "state.received": "Hast du schon bekommen.",
+  "state.known-recipe": "Dieses Rezept kennst du schon.",
+  "state.known-recipes": "Diese Rezepte kennst du schon.",
+  "tooltip.hidden": "Dieser Auftrag gibt zusätzlich ein Item oder Rezept.",
+  "config.show-what.name": "Zeigen, was es ist",
+  "config.show-what.tooltip": "An: Beim Darüberfahren steht da, welches Item oder Rezept es gibt. Aus: Da steht nur, dass es etwas gibt – außer du hast es schon."
+}
