@@ -6,6 +6,7 @@
   "UniqueID": "Malenya.SpecialOrderGifts",
   "EntryDll": "SpecialOrderGifts.dll",
   "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [ "Nexus:56200" ],
   "Dependencies": [
     {
       "UniqueID": "spacechase0.GenericModConfigMenu",

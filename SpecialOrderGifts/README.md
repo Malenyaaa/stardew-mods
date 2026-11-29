@@ -13,7 +13,7 @@ The mod reads the rewards from the game data, so orders added by other mods get 
 ## Install
 
 1. Install [SMAPI](https://smapi.io/).
-2. Download the latest version from [GitHub](https://github.com/Malenyaaa/stardew-mods/releases) and unzip it into your `Mods` folder.
+2. Download the latest version from [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/56200) or [GitHub](https://github.com/Malenyaaa/stardew-mods/releases) and unzip it into your `Mods` folder.
 3. Start the game through SMAPI.
 
 ## Config
