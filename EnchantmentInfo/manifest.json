@@ -1,7 +1,7 @@
 {
   "Name": "Enchantment Info",
   "Author": "Malenya",
-  "Version": "1.1.0",
+  "Version": "1.2.0",
   "Description": "Hold Shift while hovering an enchanted tool or weapon to see what its enchantment does.",
   "UniqueID": "Malenya.EnchantmentInfo",
   "EntryDll": "EnchantmentInfo.dll",

@@ -23,21 +23,27 @@ internal sealed class ModEntry : Mod
     /// <summary>The text width of the tooltip being drawn, measured when the game asks for its size right before drawing it.</summary>
     private static int TextWidth = 272;
 
+    /// <summary>Whether Springmyst is installed, which adds its own enchantments and changes some vanilla ones.</summary>
+    private bool HasSpringmyst;
+
     public override void Entry(IModHelper helper)
     {
         Instance = this;
         Config = helper.ReadConfig<ModConfig>();
 
+        HasSpringmyst = helper.ModRegistry.IsLoaded("DaLion.Enchantments");
+
+        // low priority, so the text goes below enchantment names that other mods (e.g. Springmyst on scythes) draw in their own postfix
         var harmony = new Harmony(ModManifest.UniqueID);
         foreach (Type type in new[] { typeof(Tool), typeof(MeleeWeapon) })
         {
             harmony.Patch(
                 original: AccessTools.DeclaredMethod(type, nameof(Tool.getExtraSpaceNeededForTooltipSpecialIcons)),
-                postfix: new HarmonyMethod(typeof(ModEntry), nameof(After_GetExtraSpace))
+                postfix: new HarmonyMethod(typeof(ModEntry), nameof(After_GetExtraSpace)) { priority = Priority.Low }
             );
             harmony.Patch(
                 original: AccessTools.DeclaredMethod(type, nameof(Tool.drawTooltip)),
-                postfix: new HarmonyMethod(typeof(ModEntry), nameof(After_DrawTooltip))
+                postfix: new HarmonyMethod(typeof(ModEntry), nameof(After_DrawTooltip)) { priority = Priority.Low }
             );
         }
 
@@ -118,13 +124,42 @@ internal sealed class ModEntry : Mod
             if (!enchantment.ShouldBeDisplayed() || hidden)
                 continue;
 
-            // a tool-specific text if the enchantment works differently per tool, e.g. "enchantment.GenerousEnchantment.Pan"
-            string key = $"enchantment.{enchantment.GetType().Name}";
-            Translation text = Helper.Translation.Get($"{key}.{tool.GetType().Name}");
-            if (!text.HasValue())
-                text = Helper.Translation.Get(key);
-            if (text.HasValue())
+            if (GetDescription(enchantment, tool) is { } text)
                 yield return (enchantment.GetDisplayName(), text);
         }
+    }
+
+    /// <summary>Get the description for one enchantment, preferring a tool-specific text if it works differently per tool (e.g. "enchantment.GenerousEnchantment.Pan").</summary>
+    private string? GetDescription(BaseEnchantment enchantment, Tool tool)
+    {
+        Type type = enchantment.GetType();
+        string toolType = tool.GetType().Name;
+        var keys = new List<string>();
+
+        if (type.Namespace?.StartsWith("DaLion.Enchantments") == true)
+        {
+            // Springmyst's own enchantments; some share a class name with vanilla ones (e.g. VampiricEnchantment)
+            keys.Add($"enchantment.Springmyst.{type.Name}.{toolType}");
+            keys.Add($"enchantment.Springmyst.{type.Name}");
+        }
+        else
+        {
+            // vanilla enchantments that Springmyst changes
+            if (HasSpringmyst)
+            {
+                keys.Add($"enchantment.{type.Name}.{toolType}.WithSpringmyst");
+                keys.Add($"enchantment.{type.Name}.WithSpringmyst");
+            }
+            keys.Add($"enchantment.{type.Name}.{toolType}");
+            keys.Add($"enchantment.{type.Name}");
+        }
+
+        foreach (string key in keys)
+        {
+            Translation text = Helper.Translation.Get(key);
+            if (text.HasValue())
+                return text;
+        }
+        return null;
     }
 }

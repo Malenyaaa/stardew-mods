@@ -25,6 +25,7 @@ Edit `config.json` (created on first launch) or use [Generic Mod Config Menu](ht
 
 - Stardew Valley 1.6+, SMAPI 4.0+
 - [Scythe Tool Enchantments](https://www.nexusmods.com/stardewvalley/mods/26217): its iridium scythe enchantments (Gatherer, Horticulturist, Palaeontologist, Reaper, Great Crescent) get descriptions too.
+- [Springmyst](https://www.nexusmods.com/stardewvalley/mods/24832): all its weapon, slingshot and tool enchantments get descriptions, and the texts for Master and Reaching follow its changes.
 - Works in multiplayer. Each player only needs it if they want the descriptions for themselves.
 - Translations: English, German.
 
