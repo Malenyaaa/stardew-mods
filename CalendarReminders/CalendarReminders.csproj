@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>CalendarReminders</AssemblyName>
+    <RootNamespace>CalendarReminders</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SMAPI ships Newtonsoft.Json, so reference it without copying -->
+    <Reference Include="Newtonsoft.Json" HintPath="$(GamePath)\smapi-internal\Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

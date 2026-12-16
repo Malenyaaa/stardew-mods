@@ -13,6 +13,7 @@ Small quality-of-life [SMAPI](https://smapi.io/) mods for Stardew Valley 1.6.
 | [Grass Keeper](GrassKeeper) | Your scythe leaves the grass under fences, machines and furniture alone. Grass on open ground is cut as usual. |
 | [Green Rain Toggle](GreenRainToggle) | Turns off Green Rain. The day it would have come gets normal rain instead. |
 | [Special Order Gifts](SpecialOrderGifts) | A small gift on the Special Orders board marks orders that reward an item or recipe. Can show what you get, or keep it a surprise. |
+| [Calendar Reminders](CalendarReminders) | Click a calendar day to add your own reminders, once or repeating every few days, every week, season or year. You are reminded when the day starts. |
 
 ## Planned
 

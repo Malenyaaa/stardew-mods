@@ -1,0 +1,16 @@
+{
+  "Name": "Calendar Reminders",
+  "Author": "Malenya",
+  "Version": "1.0.0",
+  "Description": "Click a day on the calendar to add your own reminders. They can repeat every week, every season or every year, and you are reminded when the day starts.",
+  "UniqueID": "Malenya.CalendarReminders",
+  "EntryDll": "CalendarReminders.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [ "Nexus:57180" ],
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}

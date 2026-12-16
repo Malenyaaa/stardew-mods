@@ -1,0 +1,21 @@
+{
+  "repeat.Once": "Once",
+  "repeat.Weekly": "Every week",
+  "repeat.EverySeason": "Every season",
+  "repeat.Yearly": "Every year",
+  "repeat.EveryNDays": "Every {{count}} days",
+  "repeat.EveryDay": "Every day",
+  "menu.empty": "No reminders on this day yet.",
+  "menu.placeholder": "New reminder…",
+  "menu.repeat": "Repeat:",
+  "menu.add": "Save and close",
+  "menu.close": "Close",
+  "menu.delete": "Delete",
+  "menu.delete-all": "Delete (all repeats)",
+  "menu.past-day": "This day is over.",
+  "reminder.title": "Reminder",
+  "config.dialogue.name": "Show as dialogue box",
+  "config.dialogue.tooltip": "On: today's reminders appear in a dialogue box after you wake up. Off: they appear as a short message in the corner.",
+  "config.icon.name": "Mark days on the calendar",
+  "config.icon.tooltip": "Shows a small journal on calendar days that have a reminder."
+}

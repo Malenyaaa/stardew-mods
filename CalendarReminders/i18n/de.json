@@ -1,0 +1,21 @@
+{
+  "repeat.Once": "Einmal",
+  "repeat.Weekly": "Jede Woche",
+  "repeat.EverySeason": "Jede Jahreszeit",
+  "repeat.Yearly": "Jedes Jahr",
+  "repeat.EveryNDays": "Alle {{count}} Tage",
+  "repeat.EveryDay": "Jeden Tag",
+  "menu.empty": "An diesem Tag ist noch nichts eingetragen.",
+  "menu.placeholder": "Neue Erinnerung …",
+  "menu.repeat": "Wiederholen:",
+  "menu.add": "Eintragen und schließen",
+  "menu.close": "Schließen",
+  "menu.delete": "Löschen",
+  "menu.delete-all": "Löschen (alle Wiederholungen)",
+  "menu.past-day": "Dieser Tag ist schon vorbei.",
+  "reminder.title": "Erinnerung",
+  "config.dialogue.name": "Als Dialogfenster zeigen",
+  "config.dialogue.tooltip": "An: Die heutigen Erinnerungen erscheinen nach dem Aufwachen in einem Dialogfenster. Aus: als kurze Meldung in der Ecke.",
+  "config.icon.name": "Tage im Kalender markieren",
+  "config.icon.tooltip": "Zeigt ein kleines Tagebuch an Kalendertagen mit Erinnerung."
+}
