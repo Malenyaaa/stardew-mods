@@ -43,7 +43,7 @@ dotnet build SharedPetBowl -c Release
 
 ## AI disclosure
 
-This mod was written with the help of an AI coding assistant (Claude by Anthropic). It is based on a player request. The AI wrote most of the code and this page, and tested the mod in the real game with automated checks. The screenshots are from the game, with titles added.
+This mod was written with the help of an AI coding assistant (Claude by Anthropic). It is based on a player request, and I tested it in-game. The AI wrote most of the code and this page, and also ran automated checks in the real game. The screenshots are from the game, with titles added.
 
 ## License
 
