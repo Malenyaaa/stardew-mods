@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>BuyMissingMaterials</AssemblyName>
+    <RootNamespace>BuyMissingMaterials</RootNamespace>
+  </PropertyGroup>
+
+</Project>

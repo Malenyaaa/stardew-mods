@@ -1,0 +1,16 @@
+{
+  "Name": "Buy Missing Materials",
+  "Author": "Malenya",
+  "Version": "1.0.0",
+  "Description": "Short on wood or stone? Pay Robin for the missing materials when you order a building.",
+  "UniqueID": "Malenya.BuyMissingMaterials",
+  "EntryDll": "BuyMissingMaterials.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [ "Nexus:57581" ],
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}

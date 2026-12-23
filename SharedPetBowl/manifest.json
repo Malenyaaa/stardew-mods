@@ -1,0 +1,16 @@
+{
+  "Name": "Shared Pet Bowl",
+  "Author": "Malenya",
+  "Version": "1.0.0",
+  "Description": "One pet bowl is enough for all your pets. Fill any bowl and every pet counts as fed.",
+  "UniqueID": "Malenya.SharedPetBowl",
+  "EntryDll": "SharedPetBowl.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [ "Nexus:57580" ],
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}

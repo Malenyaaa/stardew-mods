@@ -1,0 +1,11 @@
+{
+  "tooltip.title": "Missing materials:",
+  "tooltip.total": "Total with building: {{price}}",
+
+  "config.enabled.name": "Buy missing materials",
+  "config.enabled.tooltip": "If you don't have enough materials for a building, you can pay for the missing ones.",
+  "config.price-multiplier.name": "Price",
+  "config.price-multiplier.tooltip": "Multiplies the price of the missing materials. At 1x you pay what Robin or Clint charge in their shops, or 5 times the sell price if neither sells it.",
+  "config.all-builders.name": "Other builders too",
+  "config.all-builders.tooltip": "Also buy missing materials from other builders, like the Wizard."
+}

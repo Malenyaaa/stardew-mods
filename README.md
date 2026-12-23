@@ -14,6 +14,8 @@ Small quality-of-life [SMAPI](https://smapi.io/) mods for Stardew Valley 1.6.
 | [Green Rain Toggle](GreenRainToggle) | Turns off Green Rain. The day it would have come gets normal rain instead. |
 | [Special Order Gifts](SpecialOrderGifts) | A small gift on the Special Orders board marks orders that reward an item or recipe. Can show what you get, or keep it a surprise. |
 | [Calendar Reminders](CalendarReminders) | Click a calendar day to add your own reminders, once or repeating every few days, every week, season or year. You are reminded when the day starts. |
+| [Shared Pet Bowl](SharedPetBowl) | One pet bowl is enough for all your pets. Fill any bowl and every pet counts as fed. |
+| [Buy Missing Materials](BuyMissingMaterials) | Short on wood or stone? Pay Robin for the missing materials when you order a building. |
 
 ## Planned
 

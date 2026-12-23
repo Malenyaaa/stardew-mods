@@ -1,0 +1,4 @@
+{
+  "config.enabled.name": "Share pet bowls",
+  "config.enabled.tooltip": "Pets without their own bowl use another one, and one full bowl counts for every pet."
+}

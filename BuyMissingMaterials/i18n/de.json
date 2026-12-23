@@ -1,0 +1,11 @@
+{
+  "tooltip.title": "Fehlendes Material:",
+  "tooltip.total": "Gesamt mit Gebäude: {{price}}",
+
+  "config.enabled.name": "Fehlendes Material kaufen",
+  "config.enabled.tooltip": "Wenn dir für ein Gebäude Material fehlt, kannst du das fehlende bezahlen.",
+  "config.price-multiplier.name": "Preis",
+  "config.price-multiplier.tooltip": "Multipliziert den Preis für fehlendes Material. Bei 1x zahlst du so viel wie bei Robin oder Clint im Laden, oder das 5-Fache des Verkaufspreises, wenn es dort nichts davon gibt.",
+  "config.all-builders.name": "Auch andere Baumeister",
+  "config.all-builders.tooltip": "Fehlendes Material auch bei anderen kaufen, zum Beispiel beim Zauberer."
+}
