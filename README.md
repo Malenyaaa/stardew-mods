@@ -16,6 +16,7 @@ Small quality-of-life [SMAPI](https://smapi.io/) mods for Stardew Valley 1.6.
 | [Calendar Reminders](CalendarReminders) | Click a calendar day to add your own reminders, once or repeating every few days, every week, season or year. You are reminded when the day starts. |
 | [Shared Pet Bowl](SharedPetBowl) | One pet bowl is enough for all your pets. Fill any bowl and every pet counts as fed. |
 | [Buy Missing Materials](BuyMissingMaterials) | Short on wood or stone? Pay Robin for the missing materials when you order a building. |
+| [Pinned Items](PinnedItems) | Pin what you still need for the raccoons, bundles, upgrades, buildings, recipes and quests on small signs. |
 
 ## Planned
 

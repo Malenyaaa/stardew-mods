@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharedPetBowl", "SharedPetB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuyMissingMaterials", "BuyMissingMaterials\BuyMissingMaterials.csproj", "{810A1003-75D1-458C-B725-E34A61C29F15}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PinnedItems", "PinnedItems\PinnedItems.csproj", "{2AFF37BE-004B-4D99-8DD8-068303AC8B02}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -181,6 +183,18 @@ Global
 		{810A1003-75D1-458C-B725-E34A61C29F15}.Release|x64.Build.0 = Release|Any CPU
 		{810A1003-75D1-458C-B725-E34A61C29F15}.Release|x86.ActiveCfg = Release|Any CPU
 		{810A1003-75D1-458C-B725-E34A61C29F15}.Release|x86.Build.0 = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|x64.Build.0 = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Debug|x86.Build.0 = Debug|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|x64.ActiveCfg = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|x64.Build.0 = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|x86.ActiveCfg = Release|Any CPU
+		{2AFF37BE-004B-4D99-8DD8-068303AC8B02}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
