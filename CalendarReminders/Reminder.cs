@@ -96,6 +96,17 @@ internal static class ReminderStore
         Save(list);
     }
 
+    /// <summary>Replace the reminder with the same ID, keeping its place in the list.</summary>
+    public static void Replace(Reminder reminder)
+    {
+        var list = Load();
+        int index = list.FindIndex(r => r.Id == reminder.Id);
+        if (index < 0)
+            return;
+        list[index] = reminder;
+        Save(list);
+    }
+
     public static void Remove(string id)
     {
         var list = Load();

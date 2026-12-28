@@ -3,6 +3,7 @@
   <PropertyGroup>
     <AssemblyName>CalendarReminders</AssemblyName>
     <RootNamespace>CalendarReminders</RootNamespace>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

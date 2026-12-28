@@ -7,6 +7,8 @@ Write your own reminders on the calendar. Click a day, type what you want to rem
 - Open the calendar (next to Pierre's shop, or any calendar in your house) and **click a day**.
 - Type your reminder and press Enter or OK. OK always closes the window; with text in the box it saves the reminder first.
 - **Repeat:** once, every week, every season, every year or every N days. Use the arrows to switch; for "every N days" set the number with minus and plus.
+- **Edit:** click a reminder in the list to change its text or repeat, then press Enter or OK. Click it again to cancel. If you change how often it repeats, the new repeat counts from the day you clicked on the calendar.
+- In the text box, move the caret with the **left and right arrow keys** (Ctrl jumps by word), Home and End, or click into the text.
 - Click the red X next to a reminder to delete it. For a repeating reminder this deletes all its repeats.
 - Use the **arrows next to the season** to flip to other seasons and years, so you can plan ahead (or look back). Festivals, birthdays and your reminders show up there too.
 - Days with a reminder get a small journal icon, and the reminders show up in the day's tooltip.

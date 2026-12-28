@@ -10,7 +10,7 @@ using StardewValley.Menus;
 
 namespace CalendarReminders;
 
-/// <summary>Lists the reminders of one calendar day and lets the player add or delete them.</summary>
+/// <summary>Lists the reminders of one calendar day and lets the player add, edit or delete them.</summary>
 internal sealed class ReminderMenu : IClickableMenu
 {
     private const int MenuWidth = 760;
@@ -33,7 +33,15 @@ internal sealed class ReminderMenu : IClickableMenu
     private List<Reminder> Reminders = new();
     private readonly List<ClickableTextureComponent> DeleteButtons = new();
 
-    private readonly TextBox Input;
+    /// <summary>The reminder being edited, or null when writing a new one.</summary>
+    private Reminder? Editing;
+
+    /// <summary>What was typed for a new reminder before an edit was started, to restore it when the edit is cancelled.</summary>
+    private (string Text, Repeat Repeat, int Interval) Draft = ("", Repeat.Once, 2);
+
+    private int HoveredRow = -1;
+
+    private readonly CaretTextBox Input;
     private ClickableTextureComponent AddButton = null!;
     private ClickableTextureComponent RepeatLeft = null!;
     private ClickableTextureComponent RepeatRight = null!;
@@ -57,7 +65,7 @@ internal sealed class ReminderMenu : IClickableMenu
         TotalDays = date.TotalDays;
         IsPast = TotalDays < Game1.Date.TotalDays;
 
-        Input = new TextBox(Game1.content.Load<Texture2D>("LooseSprites\\textBox"), null, Game1.smallFont, Game1.textColor)
+        Input = new CaretTextBox(Game1.content.Load<Texture2D>("LooseSprites\\textBox"), Game1.smallFont, Game1.textColor)
         {
             Height = 48,
             textLimit = 80
@@ -123,6 +131,12 @@ internal sealed class ReminderMenu : IClickableMenu
         Layout();
     }
 
+    /// <summary>The clickable area of a reminder in the list, without its delete button.</summary>
+    private Rectangle RowBounds(int row)
+    {
+        return new Rectangle(xPositionOnScreen + Pad - 12, yPositionOnScreen + Top + row * RowHeight, width - Pad * 2 - 36, RowHeight - 4);
+    }
+
     private string RepeatName(Repeat repeat, int interval)
     {
         if (repeat != Repeat.EveryNDays)
@@ -151,15 +165,49 @@ internal sealed class ReminderMenu : IClickableMenu
             exitThisMenu();
             return;
         }
-        if (IsPast && RepeatChoice == Repeat.Once)
+        if (IsBlockedPastDay)
         {
             Game1.playSound("cancel");
             return;
         }
 
-        ReminderStore.Add(new Reminder { Text = text, Repeat = RepeatChoice, Interval = RepeatChoice == Repeat.EveryNDays ? IntervalChoice : 0, StartDay = TotalDays });
+        int interval = RepeatChoice == Repeat.EveryNDays ? IntervalChoice : 0;
+        if (Editing is null)
+            ReminderStore.Add(new Reminder { Text = text, Repeat = RepeatChoice, Interval = interval, StartDay = TotalDays });
+        else
+        {
+            // a new repeat counts from the clicked day; otherwise keep the start, so earlier repeats stay
+            bool sameRepeat = Editing.Repeat == RepeatChoice && (RepeatChoice != Repeat.EveryNDays || Editing.Interval == interval);
+            ReminderStore.Replace(new Reminder { Id = Editing.Id, Text = text, Repeat = RepeatChoice, Interval = interval, StartDay = sameRepeat ? Editing.StartDay : TotalDays });
+        }
         Game1.playSound("newRecipe");
         exitThisMenu(playSound: false);
+    }
+
+    /// <summary>Whether saving would put a one-time reminder on a day that is already over. Fixing the text of an old one is fine.</summary>
+    private bool IsBlockedPastDay => IsPast && RepeatChoice == Repeat.Once && Editing?.Repeat != Repeat.Once;
+
+    private void StartEdit(Reminder reminder)
+    {
+        if (Editing is null)
+            Draft = (Input.Text, RepeatChoice, IntervalChoice);
+        Editing = reminder;
+        FillIn(reminder.Text, reminder.Repeat, reminder.Repeat == Repeat.EveryNDays ? Math.Clamp(reminder.Interval, 1, MaxInterval) : 2);
+        Game1.playSound("smallSelect");
+    }
+
+    private void CancelEdit()
+    {
+        Editing = null;
+        FillIn(Draft.Text, Draft.Repeat, Draft.Interval);
+    }
+
+    private void FillIn(string text, Repeat repeat, int interval)
+    {
+        Input.SetText(text);
+        RepeatChoice = repeat;
+        IntervalChoice = interval;
+        Input.Selected = true;
     }
 
     private void CycleRepeat(int step)
@@ -177,16 +225,37 @@ internal sealed class ReminderMenu : IClickableMenu
             return;
 
         Input.Update();
+        if (Input.Selected)
+        {
+            Input.MoveCaretTo(x);
+            return;
+        }
 
         foreach (var button in DeleteButtons)
         {
             if (button.containsPoint(x, y))
             {
                 ReminderStore.Remove(button.name);
+                if (Editing?.Id == button.name)
+                    CancelEdit();
                 Game1.playSound("trashcan");
                 Reload();
                 return;
             }
+        }
+
+        for (int i = 0; i < DeleteButtons.Count; i++)
+        {
+            if (!RowBounds(i).Contains(x, y))
+                continue;
+            if (Editing?.Id == Reminders[i].Id)
+            {
+                CancelEdit();
+                Game1.playSound("bigDeSelect");
+            }
+            else
+                StartEdit(Reminders[i]);
+            return;
         }
 
         if (AddButton.containsPoint(x, y))
@@ -218,22 +287,34 @@ internal sealed class ReminderMenu : IClickableMenu
             base.receiveKeyPress(key);
     }
 
+    public override void update(GameTime time)
+    {
+        base.update(time);
+        Input.UpdateKeys();
+    }
+
     public override void performHoverAction(int x, int y)
     {
         base.performHoverAction(x, y);
         HoverText = "";
+        HoveredRow = -1;
         for (int i = 0; i < DeleteButtons.Count; i++)
         {
             var button = DeleteButtons[i];
             button.tryHover(x, y, 0.4f);
             if (button.containsPoint(x, y))
                 HoverText = Reminders[i].Repeat == Repeat.Once ? T.Get("menu.delete") : T.Get("menu.delete-all");
+            else if (RowBounds(i).Contains(x, y))
+            {
+                HoveredRow = i;
+                HoverText = Editing?.Id == Reminders[i].Id ? T.Get("menu.cancel-edit") : T.Get("menu.edit");
+            }
         }
         AddButton.tryHover(x, y);
         RepeatLeft.tryHover(x, y);
         RepeatRight.tryHover(x, y);
         if (AddButton.containsPoint(x, y))
-            HoverText = Input.Text.Trim().Length > 0 ? T.Get("menu.add") : T.Get("menu.close");
+            HoverText = Input.Text.Trim().Length == 0 ? T.Get("menu.close") : T.Get(Editing is null ? "menu.add" : "menu.save");
     }
 
     protected override void cleanupBeforeExit()
@@ -284,6 +365,10 @@ internal sealed class ReminderMenu : IClickableMenu
             var reminder = Reminders[i];
             int y = yPositionOnScreen + Top + i * RowHeight;
 
+            bool isEdited = Editing?.Id == reminder.Id;
+            if (isEdited || i == HoveredRow)
+                b.Draw(Game1.staminaRect, RowBounds(i), Color.Wheat * (isEdited ? 0.9f : 0.5f));
+
             string repeat = reminder.Repeat == Repeat.Once ? "" : RepeatName(reminder.Repeat, reminder.Interval);
             int repeatWidth = repeat.Length > 0 ? (int)Game1.smallFont.MeasureString(repeat).X + 24 : 0;
             string text = Fit(reminder.Text, right - x - 56 - repeatWidth);
@@ -297,7 +382,7 @@ internal sealed class ReminderMenu : IClickableMenu
         // new reminder, below the vanilla separator
         drawHorizontalPartition(b, Input.Y - 8 - PartitionSpace + 4, small: true);
         Input.Draw(b);
-        if (Input.Text.Length == 0)
+        if (Input.Text.Length == 0 && Editing is null)
             b.DrawString(Game1.smallFont, T.Get("menu.placeholder"), new Vector2(Input.X + 22, Input.Y + 12), Game1.textColor * 0.4f);
         AddButton.draw(b);
 
@@ -313,7 +398,7 @@ internal sealed class ReminderMenu : IClickableMenu
             b.Draw(Game1.mouseCursors, IntervalMinus.bounds.Location.ToVector2(), IntervalMinus.sourceRect, Color.White * (IntervalChoice <= 1 ? 0.5f : 1f), 0f, Vector2.Zero, 4f, SpriteEffects.None, 1f);
             b.Draw(Game1.mouseCursors, IntervalPlus.bounds.Location.ToVector2(), IntervalPlus.sourceRect, Color.White * (IntervalChoice >= MaxInterval ? 0.5f : 1f), 0f, Vector2.Zero, 4f, SpriteEffects.None, 1f);
         }
-        if (IsPast && RepeatChoice == Repeat.Once)
+        if (IsBlockedPastDay)
         {
             string note = T.Get("menu.past-day");
             b.DrawString(Game1.smallFont, note, new Vector2(right - Game1.smallFont.MeasureString(note).X, RepeatLabelBounds.Y + 16), Game1.textColor * 0.55f);
