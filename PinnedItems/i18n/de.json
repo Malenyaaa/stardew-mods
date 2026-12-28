@@ -1,5 +1,6 @@
 {
   "for.raccoon": "die Waschbären",
+  "sign.days": "{{days}} Tage",
   "tooltip.for": "Für: {{name}}",
   "tooltip.have": "Dabei: {{have}} von {{count}}",
   "tooltip.have-any": "Dabei: {{have}}",

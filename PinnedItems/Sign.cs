@@ -7,6 +7,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Utilities;
 using StardewMods.Common;
 using StardewValley;
+using StardewValley.BellsAndWhistles;
 using StardewValley.Locations;
 using StardewValley.Menus;
 using StardewValley.Quests;
@@ -33,10 +34,24 @@ internal sealed class Sign
     /// <summary>The space to keep free on the right, where the game shows buffs and the time.</summary>
     private const int RightSpace = 620;
 
-    /// <summary>The space the floor number takes up in the mines.</summary>
+    /// <summary>The space the floor number takes up in the mines, before zoom.</summary>
     private const int FloorNumber = 72;
 
+    /// <summary>The width of the box in the top left corner which shows Qi gems, golden walnuts and the like.</summary>
+    private const int CurrencyBox = 52 * 4;
+
+    /// <summary>The box for calico eggs has room for more digits.</summary>
+    private const int CalicoEggBox = 57 * 4;
+
+    /// <summary>The height of the title which hangs above the journal.</summary>
+    private const int JournalTitle = 72;
+
     private static readonly Rectangle RopeSource = new(96, 0, 3, 18);
+
+    /// <summary>The clock the journal shows next to a quest with a time limit.</summary>
+    private static readonly Rectangle ClockSource = new(410, 501, 9, 9);
+    private const int ClockGap = 6;
+
     public static readonly Rectangle FrameSource = new(384, 373, 18, 18);
 
     /// <summary>The game's green check mark, without its outline.</summary>
@@ -64,8 +79,11 @@ internal sealed class Sign
     /// <summary>A pin on a sign. A quest without an item has a text instead of a picture.</summary>
     public sealed record Entry(Pin Pin, Rectangle Bounds, string? Text);
 
+    /// <summary>The time left for a quest, shown at the bottom of its sign.</summary>
+    public sealed record Timer(Rectangle Bounds, string Text);
+
     /// <summary>One sign with everything that is needed for the same thing.</summary>
-    public sealed record Board(Rectangle Bounds, int RopeTop, List<Entry> Entries)
+    public sealed record Board(Rectangle Bounds, int RopeTop, List<Entry> Entries, Timer? Timer)
     {
         public Pin? GetPinAt(Point point)
         {
@@ -90,6 +108,23 @@ internal sealed class Sign
             y += (int)size.Y;
         }
         return entries;
+    }
+
+    /// <summary>Get the time left for a quest, relative to the top left corner of its sign. Null if there is no limit.</summary>
+    private Timer? GetTimer(Pin pin, int y)
+    {
+        if (GetDaysLeft(FindQuest(pin)) is not { } days)
+            return null;
+        string text = days == 1 ? T.Get("tooltip.last-day") : T.Get("sign.days", new { days });
+        Vector2 size = Game1.smallFont.MeasureString(text);
+        int width = ClockSource.Width * Scale + ClockGap + (int)Math.Ceiling(size.X);
+        return new Timer(new Rectangle(Border, y, width, Math.Max(ClockSource.Height * Scale, (int)size.Y)), text);
+    }
+
+    /// <summary>Get how many days are left for a quest including today, or null if it has no time limit.</summary>
+    private static int? GetDaysLeft(IQuest? quest)
+    {
+        return quest is not null && quest.IsTimedQuest() && quest.GetDaysLeft() > 0 ? quest.GetDaysLeft() : null;
     }
 
     private static string GetText(Pin pin)
@@ -117,7 +152,8 @@ internal sealed class Sign
     {
         var boards = new List<Board>();
         int ceiling = GetCeiling();
-        int left = 16 + Config().OffsetX;
+        int left = 16 + Math.Max(GetCurrencyWidth(), Config().OffsetX);
+        Rectangle menu = GetMenuArea();
         int maxRight = Math.Max(left, Game1.uiViewport.Width - RightSpace);
         int x = left;
         int y = ceiling + Rope + Config().OffsetY;
@@ -129,23 +165,62 @@ internal sealed class Sign
             var entries = GetEntries(group);
             int width = entries.Max(entry => entry.Bounds.Right) + Border;
             int height = entries.Max(entry => entry.Bounds.Bottom) + Border;
-            if (x > left && x + width > maxRight)
+            Timer? timer = GetTimer(group.First(), height - Border);
+            if (timer is not null)
+            {
+                width = Math.Max(width, timer.Bounds.Right + Border);
+                height = timer.Bounds.Bottom + Border;
+            }
+            // start another row at the edge of the screen, or if the sign would cover the open menu and there is room below
+            bool coversMenu = menu.Intersects(new Rectangle(x, y, width, height)) && rowBottom + Rope + height <= Game1.uiViewport.Height;
+            if (x > left && (x + width > maxRight || coversMenu))
             {
                 x = left;
                 y = rowBottom + Rope;
             }
 
             var placed = entries.Select(entry => entry with { Bounds = new Rectangle(x + entry.Bounds.X, y + entry.Bounds.Y, entry.Bounds.Width, entry.Bounds.Height) }).ToList();
-            boards.Add(new Board(new Rectangle(x, y, width, height), ceiling, placed));
+            if (timer is not null)
+                timer = timer with { Bounds = new Rectangle(x + timer.Bounds.X, y + timer.Bounds.Y, timer.Bounds.Width, timer.Bounds.Height) };
+            boards.Add(new Board(new Rectangle(x, y, width, height), ceiling, placed, timer));
             x += width + Gap;
             rowBottom = Math.Max(rowBottom, y + height);
         }
         return boards;
     }
 
+    /// <summary>Get the height to hang the signs from, which is below the floor number in the mines and the volcano.</summary>
     private static int GetCeiling()
     {
-        return Game1.activeClickableMenu is null && Game1.currentLocation is MineShaft or VolcanoDungeon ? FloorNumber : 0;
+        bool hasFloorNumber = Game1.currentLocation is MineShaft mine && !mine.isSideBranch() || Game1.currentLocation is VolcanoDungeon { level.Value: > 0 };
+        // the number is drawn with the world, so it follows the zoom instead of the UI scale
+        return hasFloorNumber ? (int)Math.Ceiling(FloorNumber * Game1.options.zoomLevel / Game1.options.uiScale) : 0;
+    }
+
+    /// <summary>Get the width to keep free on the left for what the game shows there: Qi gems, golden walnuts, calico eggs, squid or casino coins.</summary>
+    private static int GetCurrencyWidth()
+    {
+        // these slide in and out, so the signs make room at the same speed
+        float width = Game1.specialCurrencyDisplay?.displayedCurrencies.Sum(currency => CurrencyBox * currency.slidePosition) ?? 0;
+
+        int local = Game1.currentLocation switch
+        {
+            DesertFestival => CalicoEggBox,
+            Beach when Game1.IsWinter && Game1.dayOfMonth is 12 or 13 => CurrencyBox,
+            Club => 64 + SpriteText.getWidthOfString("     " + Game1.player.clubCoins) + 32,
+            _ => 0
+        };
+        width = Math.Max(width, local);
+        return width > 0 ? (int)width + Gap : 0;
+    }
+
+    /// <summary>Get the area of the open menu, or an empty one if there is none or it fills the screen.</summary>
+    private static Rectangle GetMenuArea()
+    {
+        if (Game1.activeClickableMenu is not { } menu || menu.width >= Game1.uiViewport.Width * 0.9f)
+            return Rectangle.Empty;
+        int title = menu is QuestLog ? JournalTitle : 0;
+        return new Rectangle(menu.xPositionOnScreen, menu.yPositionOnScreen - title, menu.width, menu.height + title);
     }
 
     public void Draw(SpriteBatch b, List<Board> boards)
@@ -169,7 +244,18 @@ internal sealed class Sign
                 else
                     Utility.drawTextWithShadow(b, entry.Text, Game1.smallFont, entry.Bounds.Location.ToVector2(), Game1.textColor);
             }
+            if (board.Timer is { } timer)
+                DrawTimer(b, timer);
         }
+    }
+
+    private static void DrawTimer(SpriteBatch b, Timer timer)
+    {
+        Rectangle bounds = timer.Bounds;
+        int clockSize = ClockSource.Height * Scale;
+        var clock = new Vector2(bounds.X, bounds.Y + (bounds.Height - clockSize) / 2);
+        b.Draw(Game1.mouseCursors, clock, ClockSource, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0.9f);
+        Utility.drawTextWithShadow(b, timer.Text, Game1.smallFont, new Vector2(bounds.X + clockSize + ClockGap, bounds.Y), Game1.textColor);
     }
 
     private static void DrawRope(SpriteBatch b, int x, int top, int bottom)
@@ -189,11 +275,12 @@ internal sealed class Sign
         var offset = new Vector2((64 - Slot) / 2f);
         pin.GetItem()?.drawInMenu(b, position - offset, Slot / 64f, 1f, 0.9f, StackDrawType.HideButShowQuality, Color.White, drawShadow: false);
 
-        if (pin.Count > 1)
+        // count down what is still missing, until the check mark takes over
+        if (pin.Count > 1 && pin.Missing > 0)
         {
             const float digitScale = Scale;
-            var digits = new Vector2(Slot - Utility.getWidthOfTinyDigitString(pin.Count, digitScale) + 2, Slot - 18);
-            Utility.drawTinyDigits(pin.Count, b, position + digits, digitScale, 1f, Color.White);
+            var digits = new Vector2(Slot - Utility.getWidthOfTinyDigitString(pin.Missing, digitScale) + 2, Slot - 18);
+            Utility.drawTinyDigits(pin.Missing, b, position + digits, digitScale, 1f, Color.White);
         }
         if (pin.IsReady)
             DrawCheck(b, position + new Vector2(Slot - Check[0].Length * Scale, 0));
@@ -251,8 +338,8 @@ internal sealed class Sign
         if (pin.Price > 0)
             lines.Add(T.Get("tooltip.price", new { price = Game1.content.LoadString("Strings\\StringsFromCSFiles:LoadGameMenu.cs.11020", Utility.getNumberWithCommas(pin.Price)) }));
 
-        if (quest is not null && quest.IsTimedQuest() && quest.GetDaysLeft() > 0)
-            lines.Add(quest.GetDaysLeft() == 1 ? T.Get("tooltip.last-day") : T.Get("tooltip.days-left", new { days = quest.GetDaysLeft() }));
+        if (GetDaysLeft(quest) is { } days)
+            lines.Add(days == 1 ? T.Get("tooltip.last-day") : T.Get("tooltip.days-left", new { days }));
 
         if (Config().PinKey.IsBound)
             lines.Add("\n" + T.Get("tooltip.remove", new { key = DescribeKey(Config().PinKey) }));

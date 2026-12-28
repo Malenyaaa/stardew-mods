@@ -59,6 +59,10 @@ internal sealed class Pin
     [JsonIgnore]
     public int Have { get; set; }
 
+    /// <summary>How many are still missing.</summary>
+    [JsonIgnore]
+    public int Missing => Math.Max(0, Count - Have);
+
     [JsonIgnore]
     public bool IsReady => Count > 0 && Have >= Count;
 

@@ -4,7 +4,7 @@ A [SMAPI](https://smapi.io/) mod for Stardew Valley 1.6.
 
 What did the raccoons want again? Pin it, and it hangs on a small wooden sign in the top left corner until you have it.
 
-Every purpose gets **its own sign**: one for the raccoons, one for each recipe, tool upgrade, building, bundle and quest. Hover over an item to see its name, what it is for and how many you have. A green check means you have enough.
+Every purpose gets **its own sign**: one for the raccoons, one for each recipe, tool upgrade, building, bundle and quest. Hover over an item to see its name, what it is for and how many you have. The number on an item counts down how many you still need, and a green check means you have enough.
 
 ![Pinned items on their signs, with the tooltip of a keg recipe](docs/in-game.jpg)
 
@@ -16,7 +16,7 @@ Point at something and press the **middle mouse button**:
 - **Shops and tool upgrades:** pins what you have to bring, for example 5 iron bars for the Steel Pan, and shows the price. Without a trade it pins the item itself.
 - **Buildings:** the materials in the build menu. A normal click works here too.
 - **Recipes:** all ingredients at once, for crafting and cooking. Works with [Better Crafting](https://www.nexusmods.com/stardewvalley/mods/11115).
-- **Quests and special orders:** in the journal, point at a quest or use the button next to its page. If a quest doesn't need an item, the sign shows its goal instead.
+- **Quests and special orders:** in the journal, point at a quest or use the button next to its page. If a quest doesn't need an item, the sign shows its goal instead. If there is a time limit, a clock shows how many days are left.
 - **Any other item** in your inventory, a chest or the collections page.
 
 Press the middle mouse button on a sign to unpin something. Finished things come off by themselves: delivered, bought, built, crafted or quest done.

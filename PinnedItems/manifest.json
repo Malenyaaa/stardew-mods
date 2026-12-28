@@ -1,7 +1,7 @@
 {
   "Name": "Pinned Items",
   "Author": "Malenya",
-  "Version": "1.0.1",
+  "Version": "1.1.0",
   "Description": "Pin items you still need for bundles, the raccoons, upgrades, buildings, recipes and quests. They hang on a small sign in the top left corner.",
   "UniqueID": "Malenya.PinnedItems",
   "EntryDll": "PinnedItems.dll",

@@ -1,5 +1,6 @@
 {
   "for.raccoon": "the raccoons",
+  "sign.days": "{{days}} days",
   "tooltip.for": "For: {{name}}",
   "tooltip.have": "You have {{have}} of {{count}}",
   "tooltip.have-any": "You have {{have}}",

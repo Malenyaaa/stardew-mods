@@ -36,7 +36,12 @@ internal static class PinRules
                 int have = objective.GetCount();
                 // these are handed in later, so what the player carries counts too
                 if (objective is DeliverObjective or DonateObjective or ShipObjective or GiftObjective && GetTagSets(objective) is { } tagSets)
+                {
                     have += CountInInventory(item => MatchesTags(item, tagSets));
+                    // the game counts shipped items overnight, so until then they are still in the bin
+                    if (objective is ShipObjective)
+                        have += Count(Game1.getFarm().getShippingBin(Game1.player), item => MatchesTags(item, tagSets));
+                }
                 return have;
 
             default:
@@ -46,7 +51,12 @@ internal static class PinRules
 
     private static int CountInInventory(Func<Item, bool> matches)
     {
-        return Game1.player.Items.Where(item => item is not null && matches(item)).Sum(item => item.Stack);
+        return Count(Game1.player.Items, matches);
+    }
+
+    private static int Count(IEnumerable<Item?> items, Func<Item, bool> matches)
+    {
+        return items.Where(item => item is not null && matches(item)).Sum(item => item!.Stack);
     }
 
     private static bool Matches(Pin pin, Item item)
