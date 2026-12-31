@@ -14,6 +14,8 @@
   "tooltip.last-day": "Last day",
   "tooltip.remove": "{{key}}: unpin",
   "key.middle-click": "Middle click",
+  "message.pinned": "Pinned",
+  "message.unpinned": "Unpinned",
   "message.full": "The sign is full. Unpin something first.",
   "quest-button.pin": "Pin",
   "quest-button.unpin": "Unpin",

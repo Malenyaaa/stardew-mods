@@ -57,6 +57,7 @@ internal sealed class ModEntry : Mod
         helper.Events.Input.ButtonsChanged += OnButtonsChanged;
         helper.Events.Input.ButtonPressed += OnButtonPressed;
         helper.Events.Display.RenderedHud += OnRenderedHud;
+        helper.Events.Display.RenderingActiveMenu += OnRenderingActiveMenu;
         helper.Events.Display.RenderedActiveMenu += OnRenderedActiveMenu;
     }
 
@@ -123,6 +124,10 @@ internal sealed class ModEntry : Mod
         }
         PinStore.Save(State.Pins);
         Refresh();
+
+        // say what happened if the signs can't show it
+        if (GetVisibleBoards().Count == 0 && Game1.activeClickableMenu is not null)
+            ShowMessage(Helper.Translation.Get(missing.Count > 0 ? "message.pinned" : "message.unpinned"));
     }
 
     private void Unpin(Pin pin)
@@ -220,12 +225,27 @@ internal sealed class ModEntry : Mod
             || PinFinder.IsBetterCrafting(menu);
     }
 
-    /// <summary>Get the signs to show: always, in menus too, except when the game hides its own display or the day ends.</summary>
+    /// <summary>Get the signs to show. They are hidden while there is something to read, if an open menu would cover one of them, when the game hides its own display and when the day ends.</summary>
     private List<Sign.Board> GetVisibleBoards()
     {
         bool hidden = State.Hidden || !Game1.displayHUD || Game1.eventUp || Game1.farmEvent is not null || Game1.newDay
             || Game1.activeClickableMenu is CarpenterMenu { onFarm: true } or ShippingMenu or SaveGameMenu or LevelUpMenu;
-        return hidden ? new() : Sign.GetBoards(State.Pins);
+        if (hidden || IsReading())
+            return new();
+
+        var boards = Sign.GetBoards(State.Pins);
+        return Game1.activeClickableMenu is { } menu && Sign.IsCovering(menu, boards) ? new() : boards;
+    }
+
+    /// <summary>Whether a dialogue or a letter is open, also on top of another menu or in the collections.</summary>
+    private static bool IsReading()
+    {
+        for (IClickableMenu? menu = Game1.activeClickableMenu; menu is not null; menu = menu.GetChildMenu())
+        {
+            if (menu is DialogueBox or LetterViewerMenu)
+                return true;
+        }
+        return PinFinder.GetMenu() is CollectionsPage { letterviewerSubMenu: not null };
     }
 
     private void OnRenderedHud(object? sender, RenderedHudEventArgs e)
@@ -235,7 +255,24 @@ internal sealed class ModEntry : Mod
 
         try
         {
-            DrawAll(e.SpriteBatch);
+            Sign.Draw(e.SpriteBatch, GetVisibleBoards());
+            DrawOverlay(e.SpriteBatch);
+        }
+        catch (Exception ex)
+        {
+            Monitor.LogOnce($"Couldn't draw the pinned items:\n{ex}", LogLevel.Error);
+        }
+    }
+
+    /// <summary>Draw the signs behind the open menu.</summary>
+    private void OnRenderingActiveMenu(object? sender, RenderingActiveMenuEventArgs e)
+    {
+        if (!Context.IsWorldReady)
+            return;
+
+        try
+        {
+            Sign.Draw(e.SpriteBatch, GetVisibleBoards());
         }
         catch (Exception ex)
         {
@@ -253,7 +290,7 @@ internal sealed class ModEntry : Mod
         {
             bool overButton = PinFinder.GetMenu() is QuestLog log && DrawQuestButton(e.SpriteBatch, log);
             // the menu has already drawn the cursor, so draw it again if it is above something new
-            if (DrawAll(e.SpriteBatch) || overButton)
+            if (DrawOverlay(e.SpriteBatch) || overButton)
                 active.drawMouse(e.SpriteBatch);
         }
         catch (Exception ex)
@@ -262,25 +299,16 @@ internal sealed class ModEntry : Mod
         }
     }
 
-    /// <summary>Draw the sign, its tooltip and the message.</summary>
-    /// <returns>Whether the cursor is on the sign.</returns>
-    private bool DrawAll(SpriteBatch b)
+    /// <summary>Draw the tooltip of a sign and the message, on top of everything.</summary>
+    /// <returns>Whether there is a tooltip.</returns>
+    private bool DrawOverlay(SpriteBatch b)
     {
-        bool hovered = false;
-        var boards = GetVisibleBoards();
-        if (boards.Count > 0)
-        {
-            Sign.Draw(b, boards);
-            Point mouse = Game1.getMousePosition(true);
-            if (boards.FirstOrDefault(board => board.Bounds.Contains(mouse)) is { } board)
-            {
-                hovered = true;
-                if (board.GetPinAt(mouse) is { } pin)
-                    Sign.DrawTooltip(b, pin, State.Pins);
-            }
-        }
+        Point mouse = Game1.getMousePosition(true);
+        Pin? pin = GetVisibleBoards().Select(board => board.GetPinAt(mouse)).FirstOrDefault(pin => pin is not null);
+        if (pin is not null)
+            Sign.DrawTooltip(b, pin, State.Pins);
         DrawMessage(b);
-        return hovered;
+        return pin is not null;
     }
 
     private void ShowMessage(string text)

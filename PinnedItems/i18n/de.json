@@ -14,6 +14,8 @@
   "tooltip.last-day": "Letzter Tag",
   "tooltip.remove": "{{key}}: abnehmen",
   "key.middle-click": "Mittelklick",
+  "message.pinned": "Angepinnt",
+  "message.unpinned": "Abgenommen",
   "message.full": "Das Schild ist voll. Nimm zuerst etwas ab.",
   "quest-button.pin": "Anpinnen",
   "quest-button.unpin": "Abnehmen",

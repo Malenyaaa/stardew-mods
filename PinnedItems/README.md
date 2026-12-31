@@ -21,6 +21,8 @@ Point at something and press the **middle mouse button**:
 
 Press the middle mouse button on a sign to unpin something. Finished things come off by themselves: delivered, bought, built, crafted or quest done.
 
+The signs stay behind open menus. They hide during dialogues, while you read a letter, and when a menu would cover them.
+
 Pins are saved per player in the save file.
 
 ## Install

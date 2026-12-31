@@ -46,6 +46,9 @@ internal sealed class Sign
     /// <summary>The height of the title which hangs above the journal.</summary>
     private const int JournalTitle = 72;
 
+    /// <summary>The width of the shopkeeper's portrait and text next to a shop.</summary>
+    private const int Shopkeeper = 320;
+
     private static readonly Rectangle RopeSource = new(96, 0, 3, 18);
 
     /// <summary>The clock the journal shows next to a quest with a time limit.</summary>
@@ -153,7 +156,6 @@ internal sealed class Sign
         var boards = new List<Board>();
         int ceiling = GetCeiling();
         int left = 16 + Math.Max(GetCurrencyWidth(), Config().OffsetX);
-        Rectangle menu = GetMenuArea();
         int maxRight = Math.Max(left, Game1.uiViewport.Width - RightSpace);
         int x = left;
         int y = ceiling + Rope + Config().OffsetY;
@@ -171,9 +173,8 @@ internal sealed class Sign
                 width = Math.Max(width, timer.Bounds.Right + Border);
                 height = timer.Bounds.Bottom + Border;
             }
-            // start another row at the edge of the screen, or if the sign would cover the open menu and there is room below
-            bool coversMenu = menu.Intersects(new Rectangle(x, y, width, height)) && rowBottom + Rope + height <= Game1.uiViewport.Height;
-            if (x > left && (x + width > maxRight || coversMenu))
+            // start another row at the edge of the screen
+            if (x > left && x + width > maxRight)
             {
                 x = left;
                 y = rowBottom + Rope;
@@ -214,13 +215,16 @@ internal sealed class Sign
         return width > 0 ? (int)width + Gap : 0;
     }
 
-    /// <summary>Get the area of the open menu, or an empty one if there is none or it fills the screen.</summary>
-    private static Rectangle GetMenuArea()
+    /// <summary>Whether a menu would cover one of the signs. A menu which doesn't tell its size may be anywhere, so it counts too.</summary>
+    public static bool IsCovering(IClickableMenu menu, List<Board> boards)
     {
-        if (Game1.activeClickableMenu is not { } menu || menu.width >= Game1.uiViewport.Width * 0.9f)
-            return Rectangle.Empty;
+        if (menu.width <= 0 || menu.height <= 0)
+            return true;
         int title = menu is QuestLog ? JournalTitle : 0;
-        return new Rectangle(menu.xPositionOnScreen, menu.yPositionOnScreen - title, menu.width, menu.height + title);
+        // the shopkeeper stands left of the shop, if there is room
+        int side = menu is ShopMenu && Game1.options.showMerchantPortraits && menu.xPositionOnScreen > Shopkeeper ? Shopkeeper : 0;
+        var area = new Rectangle(menu.xPositionOnScreen - side, menu.yPositionOnScreen - title, menu.width + side, menu.height + title);
+        return boards.Any(board => area.Intersects(board.Bounds));
     }
 
     public void Draw(SpriteBatch b, List<Board> boards)
